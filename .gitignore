@@ -1,0 +1,37 @@
+﻿# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated reports (case-insensitive on Windows)
+reports/
+Reports/
+
+# Backup files
+*_backup.py
+*_backup_*.py
+gui_before_history.py
+patch_gui.py
+
+# Temporary files
+*.tmp
+*.log
+
+# Local configuration and secrets
+.env
+.env.*
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
