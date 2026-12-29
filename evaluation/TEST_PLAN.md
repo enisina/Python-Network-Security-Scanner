@@ -21,7 +21,7 @@ All scanner testing will be conducted against localhost (127.0.0.1).
 
 ## Evaluation Status
 
-In progress – Tests 1, 2, 3, 4 and 5 completed. Database and GUI evaluation remain.
+In progress – Tests 1, 2, 3, 4, 5 and 6 completed. GUI evaluation remains.
 
 ## Results
 
@@ -379,4 +379,85 @@ The evaluation used controlled sample data and does not establish that every pos
 
 **Final status: PASS – Report generation evaluation completed.**
 
+
+
+# TEST 6 – DATABASE RELIABILITY EVALUATION
+
+**Evaluation date:** 29 December 2026
+**Evaluation environment:** Windows 11, Python 3.14
+**Database:** SQLite
+**Evaluation result:** PASS
+
+### 1. Objective
+
+To evaluate the reliability and functional correctness of the database module, including database initialization, scan storage, finding retrieval, scan comparison, analytics, input validation, transaction safety and data persistence.
+
+### 2. Evaluation methodology
+
+A separate automated evaluation script was created:
+
+`evaluation/test_database_reliability.py`
+
+Fifteen areas were evaluated:
+
+1. Database initialization, tables, indexes and foreign-key enforcement.
+2. Saving scans and findings.
+3. Saving multiple scans.
+4. Risk summary storage.
+5. Risk label normalization.
+6. Scan history retrieval and ordering.
+7. Individual scan details and evidence preservation.
+8. Scan comparison.
+9. Database analytics.
+10. Empty scan handling.
+11. Invalid input handling.
+12. Comparison error handling.
+13. Transaction safety.
+14. Foreign-key cascade deletion.
+15. Database persistence after reopening connections.
+
+The evaluation used an isolated temporary SQLite database. The project's actual database was not modified. Temporary test data was removed automatically after evaluation.
+
+### 3. Results
+
+| Evaluation area | Result |
+|---|---|
+| Database initialization and structure | PASS |
+| Scan and finding storage | PASS |
+| Multiple scan storage | PASS |
+| Risk summary storage | PASS |
+| Risk label normalization | PASS |
+| Scan history retrieval | PASS |
+| Individual scan details and evidence | PASS |
+| Scan comparison | PASS |
+| Database analytics | PASS |
+| Empty scan handling | PASS |
+| Invalid input handling | PASS |
+| Comparison error handling | PASS |
+| Transaction safety | PASS |
+| Foreign-key cascade deletion | PASS |
+| Database persistence | PASS |
+
+**Total checks:** 70  
+**Passed:** 70  
+**Failed:** 0  
+**Pass rate:** 100%
+
+All 15 evaluation sections passed. The database correctly stored and retrieved scan records and findings, normalized risk labels, calculated analytics, identified scan differences, rejected invalid inputs and preserved records after reopening database connections.
+
+The transaction safety tests also confirmed that an invalid finding did not leave a partially saved scan record.
+
+### 4. Conclusion
+
+Test 6 passed all 70 automated evaluation checks. The results demonstrate that the SQLite database module performed as expected across the tested storage, retrieval, comparison, analytics and data-integrity scenarios.
+
+### 5. Limitations
+
+The evaluation used a temporary database and controlled test cases. It did not establish reliability under every possible production workload, concurrent access conditions, hardware failure or unexpected process termination.
+
+Analytics risk totals represent findings across scans and may count the same port in multiple scans. A port that is no longer detected in a later scan cannot automatically be considered confirmed closed.
+
+The results therefore demonstrate functional database reliability for the tested scenarios, rather than universal reliability under all operating conditions.
+
+**Final status: PASS – Database reliability evaluation completed.**
 
