@@ -21,7 +21,7 @@ All scanner testing will be conducted against localhost (127.0.0.1).
 
 ## Evaluation Status
 
-In progress – Test 1, Test 2 and Test 3 completed. Further system evaluation remains.
+Completed – All seven planned evaluation tests completed.
 
 ## Results
 
@@ -248,5 +248,279 @@ The results demonstrate repeatability in this test environment and should not be
 **Outcome: PASS**
 
 The scanner produced identical open-port detection results in all ten repetitions. Both controlled open TCP services were detected consistently, with no false positives or false negatives in the tested configuration.
+
+
+
+# TEST 4 – SECURITY ANALYSIS AND RISK CLASSIFICATION EVALUATION
+
+**Evaluation date:** 29 December 2026  
+**Evaluation environment:** Windows 11, Python 3.14  
+**Evaluation target:** Local test data (no external network scanning)  
+**Evaluation result:** PASS
+
+### 1. Objective
+
+To evaluate the security analyser's ability to assign predefined risk classifications to TCP ports, handle unknown ports, assess service-identification confidence, preserve scan evidence, and produce accurate risk summaries.
+
+### 2. Evaluation methodology
+
+The evaluation used the existing security analyser and a separate automated test script:
+
+`evaluation/test_security_classification.py`
+
+The test covered seven areas:
+
+1. Verification of all 13 predefined port-risk rules.
+2. Handling of an unrecognised port.
+3. Service-identification confidence levels: CONFIRMED, INCONCLUSIVE and NOT ASSESSED.
+4. Analysis of multiple open-port findings and preservation of evidence.
+5. Risk and service-identification summary calculations.
+6. Communication of risk-assessment limitations.
+7. Repeatability of classification results using identical input data.
+
+### 3. Results
+
+| Evaluation area | Result |
+|---|---|
+| Predefined risk classifications | PASS |
+| Unknown port handling | PASS |
+| Service-identification confidence | PASS |
+| Multiple findings and evidence preservation | PASS |
+| Risk summary calculations | PASS |
+| Assessment limitations | PASS |
+| Classification repeatability | PASS |
+
+**Total checks:** 67  
+**Passed:** 67  
+**Failed:** 0  
+**Pass rate:** 100%
+
+All 13 predefined port rules returned their expected classifications. Unknown ports were assigned UNKNOWN. All three service-identification confidence outcomes were correctly produced.
+
+The analyser preserved the original finding evidence and generated the expected risk and identification summaries.
+
+### 4. Conclusion
+
+Test 4 passed all 67 automated evaluation checks. The results demonstrate that the security analysis module operates consistently with its predefined classification rules and produces the expected outputs for the tested scenarios.
+
+The classifications are preliminary port-associated security indicators. They do not establish that a service is vulnerable or insecure. Actual security depends on service configuration, software versions, encryption, authentication and access controls.
+
+### 5. Limitations
+
+The evaluation used controlled input data and predefined expected results. It did not independently establish the security of the services associated with each port or validate the classifications against a comprehensive vulnerability database.
+
+The results therefore demonstrate functional correctness against the implemented rules, rather than universal accuracy of security risk assessment.
+
+**Final status: PASS – Security analysis and risk classification evaluation completed.**
+
+
+
+# TEST 5 – REPORT GENERATION EVALUATION
+
+**Evaluation date:** 29 December 2026  
+**Evaluation environment:** Windows 11, Python 3.14  
+**Evaluation target:** Local test data  
+**Evaluation result:** PASS
+
+### 1. Objective
+
+To evaluate the report generation module's ability to produce JSON, TXT and PDF security reports, preserve scan findings and evidence, calculate risk summaries, and handle scans with no detected open ports.
+
+### 2. Evaluation methodology
+
+A separate automated evaluation script was created:
+
+`evaluation/test_report_generation.py`
+
+Six areas were evaluated:
+
+1. Risk summary calculations.
+2. JSON report generation and data validation.
+3. TXT report generation and content validation.
+4. PDF report generation and structural validation.
+5. Finding normalization and evidence preservation.
+6. Empty scan report generation.
+
+The test generated temporary reports using controlled sample data. These files were removed automatically after evaluation.
+
+### 3. Results
+
+| Evaluation area | Result |
+|---|---|
+| Risk summary calculations | PASS |
+| JSON report generation and validation | PASS |
+| TXT report generation and validation | PASS |
+| PDF report generation and structural validation | PASS |
+| Finding normalization and evidence preservation | PASS |
+| Empty scan report generation | PASS |
+
+**Total checks:** 45  
+**Passed:** 45  
+**Failed:** 0  
+**Pass rate:** 100%
+
+All three report formats were generated successfully. JSON and TXT content was checked against expected metadata, findings and risk summaries. PDF files were checked for their PDF signature, end-of-file marker and non-trivial file size.
+
+The evaluation also confirmed that evidence fields could be restored from JSON-encoded evidence and that missing metadata received the expected default values.
+
+Empty-scan reports were successfully generated in all three formats.
+
+### 4. Conclusion
+
+Test 5 passed all 45 automated evaluation checks. The report generation module successfully generated JSON, TXT and PDF reports for the tested scenarios.
+
+The evaluation demonstrated correct handling of report metadata, risk summaries, findings, evidence normalization and empty scan results.
+
+### 5. Limitations
+
+PDF validation in this evaluation was structural. It checked the PDF signature, end-of-file marker and file size but did not independently assess visual layout, page breaks or extracted text.
+
+The evaluation used controlled sample data and does not establish that every possible report input will produce an error-free document.
+
+**Final status: PASS – Report generation evaluation completed.**
+
+
+
+# TEST 6 – DATABASE RELIABILITY EVALUATION
+
+**Evaluation date:** 29 December 2026
+**Evaluation environment:** Windows 11, Python 3.14
+**Database:** SQLite
+**Evaluation result:** PASS
+
+### 1. Objective
+
+To evaluate the reliability and functional correctness of the database module, including database initialization, scan storage, finding retrieval, scan comparison, analytics, input validation, transaction safety and data persistence.
+
+### 2. Evaluation methodology
+
+A separate automated evaluation script was created:
+
+`evaluation/test_database_reliability.py`
+
+Fifteen areas were evaluated:
+
+1. Database initialization, tables, indexes and foreign-key enforcement.
+2. Saving scans and findings.
+3. Saving multiple scans.
+4. Risk summary storage.
+5. Risk label normalization.
+6. Scan history retrieval and ordering.
+7. Individual scan details and evidence preservation.
+8. Scan comparison.
+9. Database analytics.
+10. Empty scan handling.
+11. Invalid input handling.
+12. Comparison error handling.
+13. Transaction safety.
+14. Foreign-key cascade deletion.
+15. Database persistence after reopening connections.
+
+The evaluation used an isolated temporary SQLite database. The project's actual database was not modified. Temporary test data was removed automatically after evaluation.
+
+### 3. Results
+
+| Evaluation area | Result |
+|---|---|
+| Database initialization and structure | PASS |
+| Scan and finding storage | PASS |
+| Multiple scan storage | PASS |
+| Risk summary storage | PASS |
+| Risk label normalization | PASS |
+| Scan history retrieval | PASS |
+| Individual scan details and evidence | PASS |
+| Scan comparison | PASS |
+| Database analytics | PASS |
+| Empty scan handling | PASS |
+| Invalid input handling | PASS |
+| Comparison error handling | PASS |
+| Transaction safety | PASS |
+| Foreign-key cascade deletion | PASS |
+| Database persistence | PASS |
+
+**Total checks:** 70  
+**Passed:** 70  
+**Failed:** 0  
+**Pass rate:** 100%
+
+All 15 evaluation sections passed. The database correctly stored and retrieved scan records and findings, normalized risk labels, calculated analytics, identified scan differences, rejected invalid inputs and preserved records after reopening database connections.
+
+The transaction safety tests also confirmed that an invalid finding did not leave a partially saved scan record.
+
+### 4. Conclusion
+
+Test 6 passed all 70 automated evaluation checks. The results demonstrate that the SQLite database module performed as expected across the tested storage, retrieval, comparison, analytics and data-integrity scenarios.
+
+### 5. Limitations
+
+The evaluation used a temporary database and controlled test cases. It did not establish reliability under every possible production workload, concurrent access conditions, hardware failure or unexpected process termination.
+
+Analytics risk totals represent findings across scans and may count the same port in multiple scans. A port that is no longer detected in a later scan cannot automatically be considered confirmed closed.
+
+The results therefore demonstrate functional database reliability for the tested scenarios, rather than universal reliability under all operating conditions.
+
+**Final status: PASS – Database reliability evaluation completed.**
+
+
+## Test 7 – GUI Stability Evaluation
+
+**Date:** 29 December 2026  
+**Platform:** Windows 11  
+**Python version:** Python 3.14  
+**GUI framework:** Tkinter 9.0  
+**Evaluation script:** `evaluation/test_gui_stability.py`
+
+### Objective
+
+To evaluate the structural integrity, input validation, background execution, error recovery, integration points and startup behaviour of the graphical user interface.
+
+### Test results
+
+| Evaluation area | Result |
+|---|---:|
+| GUI source parsing and required functions | PASS |
+| GUI configuration and components | PASS |
+| Input validation | PASS |
+| Background scan execution | PASS |
+| Worker thread and event scheduling | PASS |
+| GUI error recovery | PASS |
+| Database and report integration checks | PASS |
+| Real Tkinter GUI startup | PASS |
+
+**Total checks:** 65  
+**Passed:** 65  
+**Failed:** 0  
+**Pass rate:** 100%
+
+### Methodology
+
+The evaluation used a combination of Python Abstract Syntax Tree (AST) inspection, mocked GUI controls, controlled function execution and a real Tkinter startup test.
+
+The tests verified:
+
+1. Existence and parsing of the GUI source file and required functions.
+2. Localhost-only configuration, maximum scan range and timeout limits.
+3. Rejection of invalid targets, port ranges and timeout values.
+4. Correct configuration of background scan threads.
+5. Scheduling of successful scan results and error callbacks through Tkinter's event mechanism.
+6. Restoration of GUI controls and clearing of scan state after a simulated error.
+7. Presence of database, report-generation and analytics integration points.
+8. Successful initialization and clean shutdown of the actual Tkinter application.
+
+The real GUI startup test used an automatically scheduled shutdown to prevent the test process from remaining open indefinitely.
+
+### Limitations
+
+The evaluation used mocked controls for several functional tests. Database and report integration was checked through source inspection rather than a complete end-to-end GUI workflow.
+
+The startup test confirmed that the application could initialize and close, but did not evaluate every visual component, manual interaction or operating-system configuration.
+
+No actual network scan was performed by this evaluation script, and the production GUI source and project database were not modified.
+
+### Conclusion
+
+All 65 checks passed, producing a 100% pass rate. The results demonstrate that the tested GUI components, input validation, background execution configuration, event scheduling, error recovery and application startup behaved as expected under the controlled evaluation conditions.
+
+**Overall result: PASS.**
 
 
