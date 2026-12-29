@@ -21,7 +21,7 @@ All scanner testing will be conducted against localhost (127.0.0.1).
 
 ## Evaluation Status
 
-In progress – Tests 1, 2, 3, 4, 5 and 6 completed. GUI evaluation remains.
+Completed – All seven planned evaluation tests completed.
 
 ## Results
 
@@ -460,4 +460,67 @@ Analytics risk totals represent findings across scans and may count the same por
 The results therefore demonstrate functional database reliability for the tested scenarios, rather than universal reliability under all operating conditions.
 
 **Final status: PASS – Database reliability evaluation completed.**
+
+
+## Test 7 – GUI Stability Evaluation
+
+**Date:** 29 December 2026  
+**Platform:** Windows 11  
+**Python version:** Python 3.14  
+**GUI framework:** Tkinter 9.0  
+**Evaluation script:** `evaluation/test_gui_stability.py`
+
+### Objective
+
+To evaluate the structural integrity, input validation, background execution, error recovery, integration points and startup behaviour of the graphical user interface.
+
+### Test results
+
+| Evaluation area | Result |
+|---|---:|
+| GUI source parsing and required functions | PASS |
+| GUI configuration and components | PASS |
+| Input validation | PASS |
+| Background scan execution | PASS |
+| Worker thread and event scheduling | PASS |
+| GUI error recovery | PASS |
+| Database and report integration checks | PASS |
+| Real Tkinter GUI startup | PASS |
+
+**Total checks:** 65  
+**Passed:** 65  
+**Failed:** 0  
+**Pass rate:** 100%
+
+### Methodology
+
+The evaluation used a combination of Python Abstract Syntax Tree (AST) inspection, mocked GUI controls, controlled function execution and a real Tkinter startup test.
+
+The tests verified:
+
+1. Existence and parsing of the GUI source file and required functions.
+2. Localhost-only configuration, maximum scan range and timeout limits.
+3. Rejection of invalid targets, port ranges and timeout values.
+4. Correct configuration of background scan threads.
+5. Scheduling of successful scan results and error callbacks through Tkinter's event mechanism.
+6. Restoration of GUI controls and clearing of scan state after a simulated error.
+7. Presence of database, report-generation and analytics integration points.
+8. Successful initialization and clean shutdown of the actual Tkinter application.
+
+The real GUI startup test used an automatically scheduled shutdown to prevent the test process from remaining open indefinitely.
+
+### Limitations
+
+The evaluation used mocked controls for several functional tests. Database and report integration was checked through source inspection rather than a complete end-to-end GUI workflow.
+
+The startup test confirmed that the application could initialize and close, but did not evaluate every visual component, manual interaction or operating-system configuration.
+
+No actual network scan was performed by this evaluation script, and the production GUI source and project database were not modified.
+
+### Conclusion
+
+All 65 checks passed, producing a 100% pass rate. The results demonstrate that the tested GUI components, input validation, background execution configuration, event scheduling, error recovery and application startup behaved as expected under the controlled evaluation conditions.
+
+**Overall result: PASS.**
+
 
