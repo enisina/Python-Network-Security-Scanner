@@ -1,49 +1,112 @@
-@'
 # Python Network Security Scanner
 
 **Version:** 1.0.0
 
 ## Project Description
 
-The Python Network Security Scanner is an MSc project developed to identify open TCP ports on a local system and assess potential security risks associated with detected services.
+The Python Network Security Scanner is an MSc project designed to identify open TCP ports on a local system and provide preliminary security assessments of associated services.
 
-The application provides a graphical user interface and stores scan results in an SQLite database.
+The application provides both command-line and graphical interfaces. It uses SQLite to store scan history and supports historical comparisons, analytics and report generation.
 
 ## Features
 
-- TCP port scanning
-- Concurrent scanning
-- Configurable port ranges up to 1000 ports per scan
-- Service identification
+- TCP port scanning using Python sockets
+- Concurrent scanning using a bounded thread pool
+- Configurable port ranges of up to 1,000 ports per scan through the GUI
+- Conventional service identification and limited application-level probes
 - HTTP response detection
-- Preliminary security risk assessment
+- Preliminary security risk classification
 - Detection confidence and supporting evidence
-- SQLite scan history
-- Scan comparison
+- SQLite scan history and persistence
+- Historical scan comparison
 - Historical analytics dashboard
-- JSON reports
-- TXT reports
-- PDF reports
-- Graphical user interface using Tkinter
+- JSON, TXT and PDF report generation
+- Tkinter graphical user interface
 
 ## Technology Stack
 
-- Python
-- Tkinter
+- Python 3.14
+- Tkinter and ttk
 - SQLite
 - Socket programming
-- Threading
+- Threading and concurrent.futures
+- JSON
 - ReportLab
 
 ## Security and Scope
 
-The current application is configured to scan localhost (127.0.0.1) only.
+The current application is restricted to scanning the localhost address `127.0.0.1`.
 
-Risk classifications are preliminary port-associated security assessments. They do not independently establish that a vulnerability exists.
+Risk classifications are preliminary port-associated security assessments. They do not independently establish that a vulnerability exists. Service identification is based on conventional port associations and limited application-level response checks.
+
+The scanner performs TCP connection-based scanning and does not implement comprehensive vulnerability testing or exploitation.
 
 ## Installation
 
-Install the PDF reporting dependency:
+Clone the repository:
 
 ```bash
-python -m pip install reportlab
+git clone https://github.com/enisina/Python-Network-Security-Scanner.git
+cd Python-Network-Security-Scanner
+```
+
+Install the required dependency:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Running the Application
+
+Start the graphical interface:
+
+```bash
+python gui.py
+```
+
+Start the command-line version:
+
+```bash
+python main.py
+```
+
+## Testing and Evaluation
+
+The `evaluation` directory contains seven evaluation scripts covering:
+
+1. TCP port detection accuracy
+2. Scanning performance
+3. Scan repeatability
+4. Security analysis and risk classification
+5. Report generation
+6. Database reliability
+7. GUI stability
+
+Run an individual evaluation script from the project root using:
+
+```bash
+python evaluation/test_port_accuracy.py
+```
+
+Replace the filename with the required evaluation script.
+
+## Project Structure
+
+```text
+Python_Network_Security_Scanner/
+├── scanner/
+├── database/
+├── evaluation/
+├── reports/
+├── gui.py
+├── main.py
+├── requirements.txt
+├── README.md
+└── VERSION
+```
+
+## Academic Project
+
+MSc Project: Design and Implementation of a Python-Based Network Security Scanner for Detecting Open Ports and Potential Security Risks.
+
+**Academic Year:** 2027
