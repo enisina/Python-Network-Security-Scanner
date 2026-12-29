@@ -21,7 +21,7 @@ All scanner testing will be conducted against localhost (127.0.0.1).
 
 ## Evaluation Status
 
-In progress – Tests 1, 2, 3 and 4 completed. Report generation, database and GUI evaluation remain.
+In progress – Tests 1, 2, 3, 4 and 5 completed. Database and GUI evaluation remain.
 
 ## Results
 
@@ -312,5 +312,71 @@ The evaluation used controlled input data and predefined expected results. It di
 The results therefore demonstrate functional correctness against the implemented rules, rather than universal accuracy of security risk assessment.
 
 **Final status: PASS – Security analysis and risk classification evaluation completed.**
+
+
+
+# TEST 5 – REPORT GENERATION EVALUATION
+
+**Evaluation date:** 29 December 2026  
+**Evaluation environment:** Windows 11, Python 3.14  
+**Evaluation target:** Local test data  
+**Evaluation result:** PASS
+
+### 1. Objective
+
+To evaluate the report generation module's ability to produce JSON, TXT and PDF security reports, preserve scan findings and evidence, calculate risk summaries, and handle scans with no detected open ports.
+
+### 2. Evaluation methodology
+
+A separate automated evaluation script was created:
+
+`evaluation/test_report_generation.py`
+
+Six areas were evaluated:
+
+1. Risk summary calculations.
+2. JSON report generation and data validation.
+3. TXT report generation and content validation.
+4. PDF report generation and structural validation.
+5. Finding normalization and evidence preservation.
+6. Empty scan report generation.
+
+The test generated temporary reports using controlled sample data. These files were removed automatically after evaluation.
+
+### 3. Results
+
+| Evaluation area | Result |
+|---|---|
+| Risk summary calculations | PASS |
+| JSON report generation and validation | PASS |
+| TXT report generation and validation | PASS |
+| PDF report generation and structural validation | PASS |
+| Finding normalization and evidence preservation | PASS |
+| Empty scan report generation | PASS |
+
+**Total checks:** 45  
+**Passed:** 45  
+**Failed:** 0  
+**Pass rate:** 100%
+
+All three report formats were generated successfully. JSON and TXT content was checked against expected metadata, findings and risk summaries. PDF files were checked for their PDF signature, end-of-file marker and non-trivial file size.
+
+The evaluation also confirmed that evidence fields could be restored from JSON-encoded evidence and that missing metadata received the expected default values.
+
+Empty-scan reports were successfully generated in all three formats.
+
+### 4. Conclusion
+
+Test 5 passed all 45 automated evaluation checks. The report generation module successfully generated JSON, TXT and PDF reports for the tested scenarios.
+
+The evaluation demonstrated correct handling of report metadata, risk summaries, findings, evidence normalization and empty scan results.
+
+### 5. Limitations
+
+PDF validation in this evaluation was structural. It checked the PDF signature, end-of-file marker and file size but did not independently assess visual layout, page breaks or extracted text.
+
+The evaluation used controlled sample data and does not establish that every possible report input will produce an error-free document.
+
+**Final status: PASS – Report generation evaluation completed.**
 
 
