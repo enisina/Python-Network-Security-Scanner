@@ -21,7 +21,7 @@ All scanner testing will be conducted against localhost (127.0.0.1).
 
 ## Evaluation Status
 
-In progress – Test 1 and Test 2 completed. Further system evaluation remains.
+In progress – Test 1, Test 2 and Test 3 completed. Further system evaluation remains.
 
 ## Results
 
@@ -174,4 +174,79 @@ The preliminary and corrected measurements were retained separately because the 
 The scanner successfully completed all nine performance runs for the three tested port configurations. The known open port was consistently detected, and the measured scan durations were reasonably consistent across repetitions.
 
 These findings apply to the tested localhost environment and configuration. They do not establish performance or detection accuracy on external networks.
+
+
+## Test 3 – TCP Scan Repeatability Evaluation
+
+**Execution date:** 29 December 2026
+
+**Status:** PASS
+
+### Test configuration
+
+- Target: 127.0.0.1 (localhost)
+- Two controlled TCP servers provided known open ports.
+- Two independently checked non-connectable TCP test ports.
+- Total ports scanned per run: 4
+- Number of repetitions: 10
+- Connection timeout: 0.5 seconds
+- Maximum concurrent workers: 20
+- Test method: Repeated scans of the same four ports.
+
+### Results
+
+| Metric | Result |
+|---|---:|
+| Total scan repetitions | 10 |
+| Successful runs | 10 |
+| Failed runs | 0 |
+| True positives per run | 2 |
+| False positives per run | 0 |
+| False negatives per run | 0 |
+| Total successful open-port detections | 20/20 |
+| Repeatability | 100% |
+| Average scan duration | 0.549 seconds |
+| Overall outcome | PASS |
+
+### Individual run results
+
+| Run | True Positives | False Positives | False Negatives | Result |
+|---:|---:|---:|---:|---|
+| 1 | 2 | 0 | 0 | PASS |
+| 2 | 2 | 0 | 0 | PASS |
+| 3 | 2 | 0 | 0 | PASS |
+| 4 | 2 | 0 | 0 | PASS |
+| 5 | 2 | 0 | 0 | PASS |
+| 6 | 2 | 0 | 0 | PASS |
+| 7 | 2 | 0 | 0 | PASS |
+| 8 | 2 | 0 | 0 | PASS |
+| 9 | 2 | 0 | 0 | PASS |
+| 10 | 2 | 0 | 0 | PASS |
+
+### Discussion
+
+The scanner detected both known open TCP ports in every repetition. The same set of two open ports was returned in all ten scans.
+
+No false-positive or false-negative detections were recorded in this experiment. The average scan duration was 0.549 seconds for the four-port test configuration.
+
+The repeatability percentage was calculated as:
+
+Repeatability = (Successful runs / Total runs) × 100
+
+Repeatability = (10 / 10) × 100 = 100%
+
+The results demonstrate consistent behaviour under the controlled localhost test conditions.
+
+### Limitations
+
+The experiment involved only four TCP ports and ten repetitions on localhost. The two non-connectable test ports were checked independently, but a non-accepting connection does not establish whether a port is closed or filtered under every possible network condition.
+
+The results demonstrate repeatability in this test environment and should not be interpreted as proof of universal scanner accuracy or reliability on external networks.
+
+### Conclusion
+
+**Outcome: PASS**
+
+The scanner produced identical open-port detection results in all ten repetitions. Both controlled open TCP services were detected consistently, with no false positives or false negatives in the tested configuration.
+
 
