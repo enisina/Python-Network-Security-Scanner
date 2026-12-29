@@ -21,7 +21,7 @@ All scanner testing will be conducted against localhost (127.0.0.1).
 
 ## Evaluation Status
 
-In progress – Test 1, Test 2 and Test 3 completed. Further system evaluation remains.
+In progress – Tests 1, 2, 3 and 4 completed. Report generation, database and GUI evaluation remain.
 
 ## Results
 
@@ -248,5 +248,69 @@ The results demonstrate repeatability in this test environment and should not be
 **Outcome: PASS**
 
 The scanner produced identical open-port detection results in all ten repetitions. Both controlled open TCP services were detected consistently, with no false positives or false negatives in the tested configuration.
+
+
+
+# TEST 4 – SECURITY ANALYSIS AND RISK CLASSIFICATION EVALUATION
+
+**Evaluation date:** 29 December 2026  
+**Evaluation environment:** Windows 11, Python 3.14  
+**Evaluation target:** Local test data (no external network scanning)  
+**Evaluation result:** PASS
+
+### 1. Objective
+
+To evaluate the security analyser's ability to assign predefined risk classifications to TCP ports, handle unknown ports, assess service-identification confidence, preserve scan evidence, and produce accurate risk summaries.
+
+### 2. Evaluation methodology
+
+The evaluation used the existing security analyser and a separate automated test script:
+
+`evaluation/test_security_classification.py`
+
+The test covered seven areas:
+
+1. Verification of all 13 predefined port-risk rules.
+2. Handling of an unrecognised port.
+3. Service-identification confidence levels: CONFIRMED, INCONCLUSIVE and NOT ASSESSED.
+4. Analysis of multiple open-port findings and preservation of evidence.
+5. Risk and service-identification summary calculations.
+6. Communication of risk-assessment limitations.
+7. Repeatability of classification results using identical input data.
+
+### 3. Results
+
+| Evaluation area | Result |
+|---|---|
+| Predefined risk classifications | PASS |
+| Unknown port handling | PASS |
+| Service-identification confidence | PASS |
+| Multiple findings and evidence preservation | PASS |
+| Risk summary calculations | PASS |
+| Assessment limitations | PASS |
+| Classification repeatability | PASS |
+
+**Total checks:** 67  
+**Passed:** 67  
+**Failed:** 0  
+**Pass rate:** 100%
+
+All 13 predefined port rules returned their expected classifications. Unknown ports were assigned UNKNOWN. All three service-identification confidence outcomes were correctly produced.
+
+The analyser preserved the original finding evidence and generated the expected risk and identification summaries.
+
+### 4. Conclusion
+
+Test 4 passed all 67 automated evaluation checks. The results demonstrate that the security analysis module operates consistently with its predefined classification rules and produces the expected outputs for the tested scenarios.
+
+The classifications are preliminary port-associated security indicators. They do not establish that a service is vulnerable or insecure. Actual security depends on service configuration, software versions, encryption, authentication and access controls.
+
+### 5. Limitations
+
+The evaluation used controlled input data and predefined expected results. It did not independently establish the security of the services associated with each port or validate the classifications against a comprehensive vulnerability database.
+
+The results therefore demonstrate functional correctness against the implemented rules, rather than universal accuracy of security risk assessment.
+
+**Final status: PASS – Security analysis and risk classification evaluation completed.**
 
 
