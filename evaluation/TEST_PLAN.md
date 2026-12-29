@@ -21,7 +21,7 @@ All scanner testing will be conducted against localhost (127.0.0.1).
 
 ## Evaluation Status
 
-Not yet started.
+In progress – Test 1 and Test 2 completed. Further system evaluation remains.
 
 ## Results
 
@@ -63,4 +63,115 @@ The scanner correctly identified both open TCP ports and did not report either o
 All four evaluation metrics reached 100% in this controlled localhost experiment.
 
 The results are limited to the four tested ports and should not be interpreted as evidence of universal detection accuracy.
+
+
+## Test 2 – Initial TCP Scanning Performance Evaluation
+
+**Evaluation date:** 29 December 2026
+
+**Status:** Preliminary results – repeatability issue identified.
+
+### Test configuration
+
+- Target: 127.0.0.1 (localhost)
+- Port configurations: 100, 500 and 1,000 ports
+- Repetitions per configuration: 3
+- Connection timeout: 0.2 seconds
+- Maximum concurrent workers: 20
+- A temporary TCP server was used to provide a known open test port.
+
+### Initial performance results
+
+| Ports scanned | Average (seconds) | Minimum (seconds) | Maximum (seconds) |
+|---:|---:|---:|---:|
+| 100 | 1.269 | 1.230 | 1.314 |
+| 500 | 5.866 | 5.822 | 5.900 |
+| 1,000 | 11.707 | 11.652 | 11.744 |
+
+### Open-port detection observations
+
+| Ports scanned | Run 1 | Run 2 | Run 3 |
+|---:|---:|---:|---:|
+| 100 | 1 | 1 | 1 |
+| 500 | 1 | 1 | 0 |
+| 1,000 | 0 | 0 | 0 |
+
+The known open test port was detected inconsistently during repeated scans. This indicated a possible connection-handling limitation in the temporary test server.
+
+### Initial interpretation
+
+The measured scanning duration increased as the number of scanned ports increased. Average processing time per port was approximately:
+
+- 100 ports: 0.012695 seconds
+- 500 ports: 0.011733 seconds
+- 1,000 ports: 0.011707 seconds
+
+The timing measurements were relatively consistent across repetitions. However, the inconsistent detection of the known open test port means that these results should be treated as preliminary.
+
+### Corrective action
+
+The performance evaluation script will be updated to use a background thread that continuously accepts and closes incoming TCP connections. This is intended to prevent the temporary test server's connection backlog from filling.
+
+The corrected evaluation will repeat all three configurations, with three repetitions per configuration. Its results will be documented separately and used to assess the reliability of the performance measurements.
+
+
+
+
+## Test 2 – Corrected TCP Scanning Performance Evaluation
+
+**Execution date:** 29 December 2026
+
+**Status:** PASS
+
+### Test configuration
+
+- Target: 127.0.0.1 (localhost)
+- Port configurations: 100, 500 and 1,000
+- Repetitions: 3 per configuration
+- Connection timeout: 0.2 seconds
+- Maximum concurrent workers: 20
+- Known open TCP test port: 56421
+- Background connection handling: enabled
+
+### Corrected performance results
+
+| Ports scanned | Average (seconds) | Minimum (seconds) | Maximum (seconds) |
+|---:|---:|---:|---:|
+| 100 | 1.292 | 1.272 | 1.304 |
+| 500 | 5.975 | 5.927 | 6.004 |
+| 1,000 | 11.705 | 11.505 | 11.905 |
+
+### Open-port detection repeatability
+
+| Ports scanned | Run 1 | Run 2 | Run 3 |
+|---:|---:|---:|---:|
+| 100 | 1 | 1 | 1 |
+| 500 | 1 | 1 | 1 |
+| 1,000 | 1 | 1 | 1 |
+
+The known open TCP port was detected in all nine performance runs.
+
+### Average processing time per port
+
+- 100 ports: 0.012917 seconds
+- 500 ports: 0.011950 seconds
+- 1,000 ports: 0.011705 seconds
+
+### Discussion
+
+The corrected evaluation demonstrated consistent detection of the known open TCP test port across all nine runs.
+
+Average scan duration increased from 1.292 seconds for 100 ports to 11.705 seconds for 1,000 ports. The measurements indicate approximately proportional growth in scanning time as the number of ports increases.
+
+A background thread was introduced in the temporary test server to continuously accept and close incoming TCP connections. This addressed the connection-backlog limitation suspected during the preliminary experiment.
+
+The preliminary and corrected measurements were retained separately because the test-server handling conditions differed.
+
+### Conclusion
+
+**Outcome: PASS**
+
+The scanner successfully completed all nine performance runs for the three tested port configurations. The known open port was consistently detected, and the measured scan durations were reasonably consistent across repetitions.
+
+These findings apply to the tested localhost environment and configuration. They do not establish performance or detection accuracy on external networks.
 
